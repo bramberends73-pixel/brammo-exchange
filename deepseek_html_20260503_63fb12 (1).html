@@ -1,0 +1,53 @@
+<!-- Vervang het volledige handelen.html script gedeelte: -->
+<script>
+let activeTab = 'buy';
+const BTC_PRICE = 84320;
+
+function switchTab(tab) {
+    activeTab = tab;
+    document.getElementById('tabBuy').classList.toggle('active', tab === 'buy');
+    document.getElementById('tabBuy').classList.toggle('buy', tab === 'buy');
+    document.getElementById('tabSell').classList.toggle('active', tab === 'sell');
+    document.getElementById('tabSell').classList.toggle('sell', tab === 'sell');
+    
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = tab === 'buy' ? '🟢 Koop Bitcoin' : '🔴 Verkoop Bitcoin';
+    btn.className = 'btn ' + (tab === 'buy' ? 'btn-buy' : 'btn-sell');
+    calc();
+}
+
+function calc() {
+    const amount = parseFloat(document.getElementById('amount').value) || 0;
+    const fee = amount * 0.01; // 1% handelsfee
+    const total = amount + fee;
+    const cryptoAmount = amount / BTC_PRICE;
+
+    document.getElementById('fee').textContent = '€' + fee.toFixed(2) + ' (1%)';
+    document.getElementById('total').textContent = '€' + total.toFixed(2);
+    document.getElementById('receive').value = cryptoAmount.toFixed(8) + ' BTC';
+}
+
+function executeTrade() {
+    const amount = parseFloat(document.getElementById('amount').value) || 0;
+    if (amount <= 0) return alert('⚠️ Voer een geldig bedrag in.');
+    
+    const fee = amount * 0.01;
+    const total = amount + fee;
+    const crypto = amount / BTC_PRICE;
+
+    alert(
+        '✅ Order Geplaatst!\n\n' +
+        'Type: ' + (activeTab === 'buy' ? 'Koop BTC' : 'Verkoop BTC') + '\n' +
+        'Bedrag: €' + amount.toFixed(2) + '\n' +
+        'Handelsfee (1%): €' + fee.toFixed(2) + '\n' +
+        'Totaal: €' + total.toFixed(2) + '\n' +
+        (activeTab === 'buy' ? 'Je ontvangt: ' + crypto.toFixed(8) + ' BTC' : '')
+    );
+
+    // Reset form
+    document.getElementById('amount').value = '';
+    calc();
+}
+
+calc();
+</script>

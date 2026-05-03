@@ -1,0 +1,33 @@
+:root, [data-theme="dark"] {
+    --bg-primary: #0a0e17; --bg-secondary: #111827; --bg-card: #1a1f2e;
+    --accent: #3b82f6; --accent-hover: #2563eb; --accent-light: rgba(59,130,246,0.15);
+    --green: #10b981; --green-bg: rgba(16,185,129,0.1); --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1); --orange: #f59e0b; --orange-bg: rgba(245,158,11,0.1);
+    --purple: #8b5cf6; --purple-bg: rgba(139,92,246,0.1); --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8; --text-muted: #64748b; --border: #1e293b;
+    --border-light: rgba(30,41,59,0.5); --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.6); --overlay: rgba(0,0,0,0.7);
+    --input-bg: #111827; --input-border: #1e293b;
+    --table-stripe: rgba(30,41,59,0.3); --hover-bg: rgba(59,130,246,0.03);
+}
+[data-theme="light"] {
+    --bg-primary: #f8fafc; --bg-secondary: #ffffff; --bg-card: #ffffff;
+    --accent: #2563eb; --accent-hover: #1d4ed8; --accent-light: rgba(37,99,235,0.1);
+    --green: #059669; --green-bg: rgba(5,150,105,0.1); --red: #dc2626;
+    --red-bg: rgba(220,38,38,0.1); --orange: #d97706; --orange-bg: rgba(217,119,6,0.1);
+    --purple: #7c3aed; --purple-bg: rgba(124,58,237,0.1); --text-primary: #0f172a;
+    --text-secondary: #475569; --text-muted: #94a3b8; --border: #e2e8f0;
+    --border-light: rgba(226,232,240,0.8); --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.12); --overlay: rgba(0,0,0,0.4);
+    --input-bg: #f1f5f9; --input-border: #cbd5e1;
+    --table-stripe: rgba(241,245,249,0.8); --hover-bg: rgba(37,99,235,0.04);
+}
+body { transition: background-color 0.3s, color 0.3s; }
+body * { transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+.theme-switcher { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; gap: 8px; }
+.theme-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); }
+.theme-btn.light-btn { background: #fff; color: #0f172a; }
+.theme-btn.dark-btn { background: #0a0e17; color: #f1f5f9; }
+.theme-btn:hover { transform: scale(1.1); }
+.theme-btn.active { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-light); }
+@media (max-width: 768px) { .theme-switcher { bottom: 90px; right: 12px; } }

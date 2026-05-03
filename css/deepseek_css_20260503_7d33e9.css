@@ -1,0 +1,14 @@
+@media (max-width: 768px) {
+    .header-inner { padding: 0 12px; }
+    .nav { display: none; }
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 40px 16px; }
+    .hero h1 { font-size: 28px; }
+    .hero-stats { justify-content: center; gap: 24px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .section { padding: 40px 16px; }
+    .section-title h2 { font-size: 26px; }
+    .btn-large { width: 100%; }
+}
+@media (min-width: 769px) {
+    .mobile-only { display: none; }
+}

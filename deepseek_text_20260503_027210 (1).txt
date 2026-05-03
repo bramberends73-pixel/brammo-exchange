@@ -1,0 +1,6 @@
+BITVAVO_API_KEY=jouw_publieke_sleutel
+BITVAVO_API_SECRET=jouw_geheime_sleutel
+SITE_URL=https://brammo.com
+ADMIN_EMAIL=admin@brammo.com
+TRADING_FEE=0.01
+PORT=3000
